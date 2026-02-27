@@ -1,50 +1,44 @@
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Scanner;
-import java.util.Stack;
 
-public class UseCase6PalindromeCheckerApp {
+public class UseCase7PalindromeCheckerApp {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("--- Palindrome Checker (UC6: Stack vs Queue) ---");
+        System.out.println("--- Palindrome Checker (UC7: Deque-Based) ---");
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        // 1. Initialize Data Structures
-        // Stack: LIFO (Last In First Out)
-        Stack<Character> stack = new Stack<>();
-        // Queue: FIFO (First In First Out) - Using LinkedList as the implementation
-        Queue<Character> queue = new LinkedList<>();
+        // 1. Initialize the Deque
+        // Key Concept: Deque allows insertion/deletion from both ends
+        Deque<Character> deque = new ArrayDeque<>();
 
-        // 2. Enqueue and Push characters
+        // 2. Insert characters into deque
         for (int i = 0; i < input.length(); i++) {
-            char c = input.charAt(i);
-            stack.push(c);   // Adds to the top
-            queue.add(c);    // Adds to the rear (Enqueue)
+            deque.addLast(input.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // 3. Compare Dequeue vs Pop
-        // We iterate through the length of the string
-        while (!stack.isEmpty()) {
-            char fromStack = stack.pop();    // Gets the LAST character added
-            char fromQueue = queue.remove(); // Gets the FIRST character added
+        // 3. Remove first & last and compare
+        // We continue as long as there is more than 1 character to compare
+        while (deque.size() > 1) {
+            char first = deque.removeFirst();
+            char last = deque.removeLast();
 
-            // If any pair doesn't match, it's not a palindrome
-            if (fromStack != fromQueue) {
+            if (first != last) {
                 isPalindrome = false;
                 break;
             }
         }
 
-        // 4. Print results
-        System.out.println("Processing: Stack (LIFO) vs Queue (FIFO)...");
+        // 4. Print result
+        System.out.println("Processing: Comparing Front and Rear via Deque...");
         if (isPalindrome) {
-            System.out.println("Result: Success! The string is a palindrome.");
+            System.out.println("Result: '" + input + "' is a palindrome.");
         } else {
-            System.out.println("Result: Fail. The string is NOT a palindrome.");
+            System.out.println("Result: '" + input + "' is NOT a palindrome.");
         }
 
         scanner.close();
