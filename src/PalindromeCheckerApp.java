@@ -1,40 +1,50 @@
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.Scanner;
 import java.util.Stack;
 
-public class UseCase5PalindromeCheckerApp {
+public class UseCase6PalindromeCheckerApp {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("--- Palindrome Checker (UC5: Stack-Based) ---");
+        System.out.println("--- Palindrome Checker (UC6: Stack vs Queue) ---");
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        // 1. Initialize the Stack
-        // Key Concept: Stack is a LIFO (Last In First Out) data structure
+        // 1. Initialize Data Structures
+        // Stack: LIFO (Last In First Out)
         Stack<Character> stack = new Stack<>();
+        // Queue: FIFO (First In First Out) - Using LinkedList as the implementation
+        Queue<Character> queue = new LinkedList<>();
 
-        // 2. Push characters into stack
+        // 2. Enqueue and Push characters
         for (int i = 0; i < input.length(); i++) {
-            stack.push(input.charAt(i));
+            char c = input.charAt(i);
+            stack.push(c);   // Adds to the top
+            queue.add(c);    // Adds to the rear (Enqueue)
         }
 
-        // 3. Pop and compare
-        // As we pop, the characters come out in reverse order
-        StringBuilder reversedBuilder = new StringBuilder();
+        boolean isPalindrome = true;
+
+        // 3. Compare Dequeue vs Pop
+        // We iterate through the length of the string
         while (!stack.isEmpty()) {
-            reversedBuilder.append(stack.pop());
+            char fromStack = stack.pop();    // Gets the LAST character added
+            char fromQueue = queue.remove(); // Gets the FIRST character added
+
+            // If any pair doesn't match, it's not a palindrome
+            if (fromStack != fromQueue) {
+                isPalindrome = false;
+                break;
+            }
         }
 
-        String reversedString = reversedBuilder.toString();
-
-        // 4. Print result
-        System.out.println("Original: " + input);
-        System.out.println("Reversed (via Stack): " + reversedString);
-
-        if (input.equalsIgnoreCase(reversedString)) {
-            System.out.println("Result: Success! It is a palindrome.");
+        // 4. Print results
+        System.out.println("Processing: Stack (LIFO) vs Queue (FIFO)...");
+        if (isPalindrome) {
+            System.out.println("Result: Success! The string is a palindrome.");
         } else {
-            System.out.println("Result: Fail. It is NOT a palindrome.");
+            System.out.println("Result: Fail. The string is NOT a palindrome.");
         }
 
         scanner.close();
